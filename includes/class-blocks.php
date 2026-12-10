@@ -19,6 +19,38 @@ class SIMPBLV_Blocks {
 	 */
 	public static function init() {
 		add_filter( 'render_block', array( __CLASS__, 'add_visibility_classes' ), 10, 2 );
+		add_filter( 'register_block_type_args', array( __CLASS__, 'register_visibility_attributes' ) );
+	}
+
+	/**
+	 * Declare the visibility attributes on the server for every block type
+	 *
+	 * The editor script adds these attributes to every block. Blocks previewed
+	 * through the block renderer REST endpoint (ServerSideRender) send them back
+	 * to the server, which rejects any attribute the block type does not declare.
+	 * Declaring them here keeps those previews working.
+	 *
+	 * No default is set on purpose: with one, WordPress would add the six
+	 * attributes to every dynamic block's render callback on the front end.
+	 * The editor script already provides the default.
+	 *
+	 * @param array $args Block type arguments.
+	 * @return array Block type arguments with the visibility attributes.
+	 */
+	public static function register_visibility_attributes( $args ) {
+		$attributes = ( isset( $args['attributes'] ) && is_array( $args['attributes'] ) ) ? $args['attributes'] : array();
+
+		foreach ( array( 'hideOnMobile', 'hideOnTablet', 'hideOnLaptop', 'hideOnDesktop', 'hideOnContentWidth', 'hideOnWideWidth' ) as $name ) {
+			if ( ! isset( $attributes[ $name ] ) ) {
+				$attributes[ $name ] = array(
+					'type' => 'boolean',
+				);
+			}
+		}
+
+		$args['attributes'] = $attributes;
+
+		return $args;
 	}
 
 	/**
