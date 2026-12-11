@@ -3,7 +3,7 @@
 Show or hide Gutenberg blocks based on custom breakpoints — no coding required.
 
 ![WordPress Plugin Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![WordPress Compatibility](https://img.shields.io/badge/wordpress-5.8%2B-blue.svg)
+![WordPress Compatibility](https://img.shields.io/badge/wordpress-6.2%2B-blue.svg)
 ![PHP Version](https://img.shields.io/badge/php-7.4%2B-purple.svg)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green.svg)
 
@@ -75,7 +75,7 @@ bash bin/deploy-to-svn.sh
 
 ## Requirements
 
-- WordPress 6.0+
+- WordPress 6.2+
 - PHP 7.4+
 - Node.js (for development)
 
