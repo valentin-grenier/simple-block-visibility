@@ -5,7 +5,7 @@
  * Plugin URI: https://github.com/valentin-grenier/simple-block-visibility
  * Description: Show or hide Gutenberg blocks based on custom breakpoints.
  * Version: 1.0.1
- * Requires at least: 6.0
+ * Requires at least: 6.2
  * Requires PHP: 7.4
  * Tested up to: 6.9
  * Author: Valentin Grenier
