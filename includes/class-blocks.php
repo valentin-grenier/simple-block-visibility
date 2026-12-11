@@ -68,31 +68,15 @@ class SIMPBLV_Blocks {
 			$classes[] = 'sblv-hide-wide-width';
 		}
 
-		$class_string = implode( ' ', $classes );
+		$processor = new WP_HTML_Tag_Processor( $block_content );
+		if ( ! $processor->next_tag() ) {
+			return $block_content;
+		}
 
-		$block_content = preg_replace_callback(
-			'/^(<[a-z][a-z0-9]*)((?:\s+[^>]*)?)(>)/i',
-			function ( $matches ) use ( $class_string ) {
-				$tag        = $matches[1];
-				$attributes = $matches[2];
-				$close      = $matches[3];
+		foreach ( $classes as $class ) {
+			$processor->add_class( $class );
+		}
 
-				if ( preg_match( '/class=["\']([^"\']*)["\']/', $attributes ) ) {
-					$attributes = preg_replace(
-						'/class=["\']([^"\']*)["\']/',
-						'class="$1 ' . $class_string . '"',
-						$attributes
-					);
-				} else {
-					$attributes .= ' class="' . $class_string . '"';
-				}
-
-				return $tag . $attributes . $close;
-			},
-			$block_content,
-			1
-		);
-
-		return $block_content;
+		return $processor->get_updated_html();
 	}
 }
